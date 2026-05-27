@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد أضحى مبارك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy2: #0d1526;
+    --teal: #0e4a4a;
+    --teal2: #0a6b6b;
+    --teal3: #12aaaa;
+    --gold: #c8962c;
+    --gold2: #f0bc50;
+    --gold3: #ffd966;
+    --cream: #fdf3dc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Noto Naskh Arabic', serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  #cursor {
+    position: fixed;
+    width: 14px; height: 14px;
+    background: var(--gold2);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: screen;
+  }
+  #cursor-trail {
+    position: fixed;
+    width: 30px; height: 30px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.3s ease, left 0.15s ease, top 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* Canvas background */
+  #bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Lanterns */
+  .lantern-wrap {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .lantern {
+    width: 24px; height: 40px;
+    background: linear-gradient(180deg, var(--gold) 0%, #a06010 100%);
+    border-radius: 4px 4px 8px 8px;
+    position: relative;
+    box-shadow: 0 0 18px 6px rgba(200,150,44,0.35);
+    animation: sway 4s ease-in-out infinite;
+  }
+  .lantern::before {
+    content: '';
+    position: absolute;
+    top: -6px; left: 50%;
+    transform: translateX(-50%);
+    width: 3px; height: 10px;
+    background: var(--gold2);
+    border-radius: 2px;
+  }
+  .lantern::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 2px; height: 10px;
+    background: var(--gold2);
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-8deg); }
+    50%      { transform: rotate(8deg); }
+  }
+
+  /* ── Sections ── */
+  section { position: relative; z-index: 2; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(12,107,107,0.22) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  .main-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 700;
+    color: var(--gold2);
+    text-shadow: 0 0 40px rgba(240,188,80,0.5), 0 0 80px rgba(240,188,80,0.2);
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    opacity: 0;
+    animation: titleReveal 1.2s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
+    position: relative;
+  }
+  @keyframes titleReveal {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); filter: blur(8px); }
+    to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  /* Talbiyah card */
+  .talbiyah-card {
+    margin: 40px auto;
+    max-width: 680px;
+    padding: 36px 40px;
+    background: rgba(14,74,74,0.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(200,150,44,0.25);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(12,107,107,0.15), inset 0 1px 0 rgba(240,188,80,0.1);
+    opacity: 0;
+    animation: cardReveal 1s ease 0.9s forwards;
+    position: relative;
+    overflow: hidden;
+  }
+  .talbiyah-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  }
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .talbiyah-text {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    line-height: 2.1;
+    color: var(--gold3);
+    text-shadow: 0 0 20px rgba(255,217,102,0.3);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SHEEP ── */
+  #sheep-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 40px;
+  }
+  #sheep-container {
+    position: relative;
+    width: 200px; height: 200px;
+    cursor: none;
+  }
+  #sheep-svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 20px rgba(200,150,44,0.3));
+    transition: transform 0.3s ease;
+  }
+  #sheep-container:hover #sheep-svg {
+    transform: translateY(-10px);
+  }
+  .sheep-label {
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: rgba(253,243,220,0.55);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CTA BUTTON ── */
+  #cta-section {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px 80px;
+  }
+  #celebrate-btn {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    border: none;
+    border-radius: 50px;
+    padding: 18px 48px;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(240,188,80,0.35), 0 4px 20px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: 700;
+  }
+  #celebrate-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 60%; height: 200%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    animation: shine 3s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0%,100% { left: -60%; }
+    50%      { left: 120%; }
+  }
+  #celebrate-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(240,188,80,0.55), 0 8px 30px rgba(0,0,0,0.4);
+  }
+  #celebrate-btn:active { transform: scale(0.97); }
+
+  /* ── GREETING CARD ── */
+  #greeting-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5,8,18,0.85);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #greeting-overlay.show {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  #greeting-card {
+    max-width: 560px;
+    width: 100%;
+    padding: 52px 44px;
+    background: linear-gradient(145deg, rgba(10,15,30,0.97), rgba(10,74,74,0.4));
+    border: 1px solid rgba(200,150,44,0.4);
+    border-radius: 24px;
+    box-shadow: 0 0 80px rgba(12,107,107,0.3), 0 0 160px rgba(200,150,44,0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: cardPop 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes cardPop {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  #greeting-card::before, #greeting-card::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+  }
+  #greeting-card::before {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(12,107,107,0.2), transparent 70%);
+    top: -100px; right: -80px;
+  }
+  #greeting-card::after {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(200,150,44,0.12), transparent 70%);
+    bottom: -60px; left: -40px;
+  }
+  .greeting-top-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+    margin: 0 auto 28px;
+  }
+  #greeting-text {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    line-height: 2;
+    color: var(--gold3);
+    text-shadow: 0 0 30px rgba(255,217,102,0.4);
+    min-height: 80px;
+    position: relative; z-index: 1;
+  }
+  #close-btn {
+    margin-top: 36px;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1rem;
+    color: rgba(253,243,220,0.6);
+    background: transparent;
+    border: 1px solid rgba(253,243,220,0.2);
+    border-radius: 30px;
+    padding: 10px 28px;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  #close-btn:hover {
+    color: var(--cream);
+    border-color: rgba(253,243,220,0.5);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* Crescent decoration */
+  .crescent {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.15;
+    font-size: 4rem;
+    animation: floatMoon 8s ease-in-out infinite;
+  }
+  @keyframes floatMoon {
+    0%,100% { transform: translateY(0) rotate(-10deg); }
+    50%      { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  /* Sparkle particle */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 200;
+    font-size: 1rem;
+    animation: sparkleFly 1s ease forwards;
+  }
+  @keyframes sparkleFly {
+    0%   { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx),var(--ty)) scale(0); }
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.4;
+    animation: bounce 2s ease-in-out infinite;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* Separator */
+  .ornament-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px;
+    opacity: 0.35;
+  }
+  .sep-line { width: 80px; height: 1px; background: var(--gold); }
+
+  @media (max-width: 600px) {
+    .talbiyah-card { padding: 24px 22px; }
+    #greeting-card { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- Floating lanterns -->
+<div class="lantern-wrap" style="top:8%; left:5%; animation-delay:0s;"><div class="lantern"></div></div>
+<div class="lantern-wrap" style="top:15%; right:7%; animation-delay:1.2s;"><div class="lantern"></div></div>
+<div class="lantern-wrap" style="top:40%; left:3%; animation-delay:0.6s;"><div class="lantern"></div></div>
+<div class="lantern-wrap" style="top:60%; right:4%; animation-delay:2s;"><div class="lantern"></div></div>
+<div class="lantern-wrap" style="top:78%; left:8%; animation-delay:0.9s;"><div class="lantern"></div></div>
+
+<!-- Crescents -->
+<div class="crescent" style="top:12%; right:12%; animation-delay:0s;">🌙</div>
+<div class="crescent" style="top:55%; left:6%; animation-delay:3s; font-size:2.5rem;">🌙</div>
+<div class="crescent" style="bottom:15%; right:9%; animation-delay:1.5s; font-size:3rem;">🌙</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <h1 class="main-title">عيد أضحى مبارك 🐑✨</h1>
+
+  <div class="talbiyah-card">
+    <div class="talbiyah-text" id="talbiyah"></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- SHEEP -->
+<section id="sheep-section">
+  <div id="sheep-container">
+    <svg id="sheep-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Body -->
+      <ellipse cx="100" cy="130" rx="62" ry="46" fill="#e8e0d4"/>
+      <!-- Wool bumps -->
+      <circle cx="62"  cy="115" r="20" fill="#f5f0eb"/>
+      <circle cx="90"  cy="105" r="24" fill="#f5f0eb"/>
+      <circle cx="118" cy="105" r="24" fill="#f5f0eb"/>
+      <circle cx="145" cy="115" r="20" fill="#f5f0eb"/>
+      <circle cx="78"  cy="96"  r="20" fill="#f0ebe5"/>
+      <circle cx="108" cy="92"  r="22" fill="#f0ebe5"/>
+      <circle cx="135" cy="100" r="18" fill="#f0ebe5"/>
+      <!-- Head group -->
+      <g id="sheep-head">
+        <ellipse cx="100" cy="72" rx="26" ry="24" fill="#ddd5c8"/>
+        <!-- Ears -->
+        <ellipse cx="74"  cy="68" rx="10" ry="7" fill="#c9bfb2" transform="rotate(-20,74,68)"/>
+        <ellipse cx="126" cy="68" rx="10" ry="7" fill="#c9bfb2" transform="rotate(20,126,68)"/>
+        <!-- Eyes -->
+        <circle id="eye-l" cx="91"  cy="68" r="5.5" fill="#1a1a2e"/>
+        <circle id="eye-r" cx="109" cy="68" r="5.5" fill="#1a1a2e"/>
+        <!-- Eye shine -->
+        <circle cx="93"  cy="66" r="1.8" fill="white"/>
+        <circle cx="111" cy="66" r="1.8" fill="white"/>
+        <!-- Pupils (moved by JS) -->
+        <circle id="pupil-l" cx="91"  cy="68" r="3" fill="#0a0f1e"/>
+        <circle id="pupil-r" cx="109" cy="68" r="3" fill="#0a0f1e"/>
+        <!-- Nose -->
+        <ellipse cx="100" cy="82" rx="8" ry="5" fill="#b8a99a"/>
+        <circle cx="97" cy="81" r="2" fill="#6d5a50"/>
+        <circle cx="103" cy="81" r="2" fill="#6d5a50"/>
+        <!-- Smile -->
+        <path d="M93 87 Q100 93 107 87" stroke="#6d5a50" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Gold collar -->
+        <rect x="84" y="90" width="32" height="8" rx="4" fill="#c8962c" opacity="0.85"/>
+        <circle cx="100" cy="94" r="3" fill="#f0bc50"/>
+      </g>
+      <!-- Legs -->
+      <rect x="76"  cy="168" x="76"  y="168" width="12" height="22" rx="5" fill="#c9bfb2"/>
+      <rect x="94"  y="170" width="12" height="20" rx="5" fill="#c9bfb2"/>
+      <rect x="112" y="170" width="12" height="20" rx="5" fill="#c9bfb2"/>
+      <rect x="130" y="168" width="12" height="22" rx="5" fill="#c9bfb2"/>
+      <!-- Tail -->
+      <ellipse cx="160" cy="128" rx="10" ry="12" fill="#f0ebe5" transform="rotate(15,160,128)"/>
+      <!-- Crescent on wool -->
+      <text x="100" y="140" text-anchor="middle" font-size="18" fill="#c8962c" opacity="0.7">🌙</text>
+    </svg>
+  </div>
+  <p class="sheep-label">انقر على الخروف 🐑</p>
+</section>
+
+<!-- CTA -->
+<section id="cta-section">
+  <button id="celebrate-btn">اضغط للاحتفال 🎉</button>
+</section>
+
+<!-- GREETING OVERLAY -->
+<div id="greeting-overlay">
+  <div id="greeting-card">
+    <div class="greeting-top-line"></div>
+    <div id="greeting-text"></div>
+    <button id="close-btn">إغلاق ✕</button>
+  </div>
+</div>
+
+<script>
+// ── Cursor ──
+const cur = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx - 7 + 'px';
+  cur.style.top  = my - 7 + 'px';
+});
+setInterval(() => {
+  tx += (mx - tx) * 0.15;
+  ty += (my - ty) * 0.15;
+  trail.style.left = tx - 15 + 'px';
+  trail.style.top  = ty - 15 + 'px';
+}, 16);
+
+// ── Canvas particles ──
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+const PARTICLES = Array.from({length: 120}, () => ({
+  x: Math.random() * 2000,
+  y: Math.random() * 2000,
+  r: Math.random() * 1.8 + 0.3,
+  vx: (Math.random() - 0.5) * 0.15,
+  vy: (Math.random() - 0.5) * 0.15,
+  a: Math.random(),
+  sym: ['✦','✧','·','*','◦'][Math.floor(Math.random()*5)]
+}));
+
+let scrollY2 = 0;
+window.addEventListener('scroll', () => scrollY2 = window.scrollY);
+
+function drawCanvas() {
+  ctx.clearRect(0,0,W,H);
+  const py = scrollY2 * 0.3;
+  PARTICLES.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    p.a += 0.005; if (p.a > 1) p.a = 0;
+    const alpha = Math.sin(p.a * Math.PI) * 0.6 + 0.1;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = p.r > 1.3 ? '#f0bc50' : '#12aaaa';
+    ctx.font = p.r * 8 + 'px serif';
+    ctx.fillText(p.sym, p.x, p.y + py * 0.5);
+    ctx.restore();
+  });
+  requestAnimationFrame(drawCanvas);
+}
+drawCanvas();
+
+// ── Talbiyah typing ──
+const TALBIYAH = `لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ،\nإِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكُ، لَا شَرِيكَ لَكَ`;
+const talEl = document.getElementById('talbiyah');
+let ti = 0;
+function typeTalbiyah() {
+  if (ti <= TALBIYAH.length) {
+    talEl.innerHTML = TALBIYAH.slice(0,ti).replace(/\n/g,'<br>') + (ti < TALBIYAH.length ? '<span style="opacity:0.7">|</span>' : '');
+    ti++;
+    setTimeout(typeTalbiyah, ti < 5 ? 80 : 28);
+  }
+}
+setTimeout(typeTalbiyah, 1400);
+
+// ── Sheep eye tracking ──
+const head = document.getElementById('sheep-head');
+const sheepCont = document.getElementById('sheep-container');
+const pupilL = document.getElementById('pupil-l');
+const pupilR = document.getElementById('pupil-r');
+
+document.addEventListener('mousemove', e => {
+  const rect = sheepCont.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height * 0.36;
+  const dx = e.clientX - cx;
+  const dy = e.clientY - cy;
+  const angle = Math.atan2(dy, dx);
+  const dist = Math.min(2.5, Math.hypot(dx,dy) / 60);
+  const ox = Math.cos(angle) * dist;
+  const oy = Math.sin(angle) * dist;
+  pupilL.setAttribute('cx', 91 + ox);
+  pupilL.setAttribute('cy', 68 + oy);
+  pupilR.setAttribute('cx', 109 + ox);
+  pupilR.setAttribute('cy', 68 + oy);
+});
+
+// Shake on click
+let shaking = false;
+sheepCont.addEventListener('click', e => {
+  if (shaking) return;
+  shaking = true;
+  emitSparkles(e.clientX, e.clientY, 10);
+  const svg = document.getElementById('sheep-svg');
+  svg.style.animation = 'none';
+  head.style.transition = 'transform 0.1s';
+  let step = 0;
+  const shakes = ['-12deg','12deg','-10deg','10deg','-6deg','6deg','0deg'];
+  const iv = setInterval(() => {
+    head.style.transformOrigin = '100px 85px';
+    head.style.transform = `rotate(${shakes[step]})`;
+    step++;
+    if (step >= shakes.length) {
+      clearInterval(iv);
+      setTimeout(() => { head.style.transform = ''; shaking = false; }, 200);
+    }
+  }, 90);
+});
+
+// Hover jump
+sheepCont.addEventListener('mouseenter', () => {
+  emitSparkles(
+    sheepCont.getBoundingClientRect().left + 100,
+    sheepCont.getBoundingClientRect().top + 60, 5
+  );
+});
+
+// ── Sparkles ──
+const SPARK_CHARS = ['✦','🌟','⭐','✨','💫','🌙','⚡'];
+function emitSparkles(x, y, count) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = SPARK_CHARS[Math.floor(Math.random()*SPARK_CHARS.length)];
+    const tx = (Math.random()-0.5) * 120;
+    const ty = -(Math.random()*80 + 30);
+    s.style.cssText = `left:${x-12}px;top:${y-12}px;--tx:${tx}px;--ty:${ty}px;color:${Math.random()>0.5?'#f0bc50':'#12aaaa'};font-size:${Math.random()*0.8+0.7}rem;animation-delay:${Math.random()*0.2}s`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1200);
+  }
+}
+
+// ── Celebration button ──
+const celebBtn = document.getElementById('celebrate-btn');
+const overlay  = document.getElementById('greeting-overlay');
+const greetEl  = document.getElementById('greeting-text');
+const closeBtn = document.getElementById('close-btn');
+
+const GREETING = `كل سنة وانتوا طيبين ❤️\nلكل صحابي وحبايبي\nوعيد سعيد عليكم يا أجمل ناس ✨`;
+
+celebBtn.addEventListener('click', e => {
+  emitSparkles(e.clientX, e.clientY, 20);
+  overlay.classList.add('show');
+  greetEl.innerHTML = '';
+  let gi = 0;
+  function typeGreet() {
+    if (gi <= GREETING.length) {
+      greetEl.innerHTML = GREETING.slice(0,gi).replace(/\n/g,'<br>') + (gi < GREETING.length ? '<span style="opacity:0.5">|</span>' : '');
+      gi++;
+      setTimeout(typeGreet, 40);
+    }
+  }
+  setTimeout(typeGreet, 350);
+
+  // Burst of sparkles around card
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      emitSparkles(
+        window.innerWidth/2 + (Math.random()-0.5)*400,
+        window.innerHeight/2 + (Math.random()-0.5)*300,
+        1
+      );
+    }, i * 60);
+  }
+});
+
+closeBtn.addEventListener('click', () => {
+  overlay.classList.remove('show');
+});
+overlay.addEventListener('click', e => {
+  if (e.target === overlay) overlay.classList.remove('show');
+});
+
+// ── Parallax on scroll ──
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  document.querySelector('.hero-glow').style.transform =
+    `translate(-50%, calc(-50% + ${sy * 0.4}px))`;
+  document.querySelectorAll('.lantern-wrap').forEach((l, i) => {
+    l.style.transform = `translateY(${sy * (0.1 + i*0.04)}px)`;
+  });
+});
+
+// Cursor glow on btn hover
+[celebBtn, closeBtn].forEach(el => {
+  el.addEventListener('mouseenter', () => cur.style.transform = 'scale(2.5)');
+  el.addEventListener('mouseleave', () => cur.style.transform = 'scale(1)');
+});
+sheepCont.addEventListener('mouseenter', () => cur.style.transform = 'scale(1.5)');
+sheepCont.addEventListener('mouseleave', () => cur.style.transform = 'scale(1)');
+</script>
+
+<!-- FOOTER -->
+<footer id="site-footer">
+  <div class="footer-line"></div>
+  <div class="footer-inner">
+    <span class="footer-moon">🌙</span>
+    <p class="footer-text"><span style="direction:ltr;display:inline-block;">© 2025 أثر مازن — Athar Mazen. All rights reserved.</span></p>
+    <span class="footer-moon">🌙</span>
+  </div>
+</footer>
+
+<style>
+#site-footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 20px 36px;
+}
+.footer-line {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 28px;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.footer-moon {
+  font-size: 1.1rem;
+  opacity: 0.5;
+  animation: floatMoon 6s ease-in-out infinite;
+}
+.footer-moon:last-child { animation-delay: 3s; }
+.footer-text {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.95rem;
+  color: rgba(253, 243, 220, 0.4);
+  letter-spacing: 0.04em;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+</style>
+
+</body>
+</html>
